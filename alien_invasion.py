@@ -1,5 +1,6 @@
 import sys
 import pygame
+from settings import Settings
 
 class AlienInvasion:
     """Клас для управления ресурсами и поведением игры"""
@@ -8,7 +9,8 @@ class AlienInvasion:
         
         """Инициализирует игру и создаёт ресурсы"""    
         pygame.init()
-        self.screen = pygame.display.set_mode((1200,800))
+        self.settings = Settings()
+        self.screen = pygame.display.set_mode((self.settings.screen_w,self.settings.screen_h))
         pygame.display.set_caption("Alien Invasion")
 
     def run_game(self):
@@ -22,6 +24,8 @@ class AlienInvasion:
                 if event.type == pygame.QUIT:
                     sys.exit()
             
+            """Задаёт цвет фона окна"""
+            self.screen.fill(self.settings.bg_color)
             """Отслеживание последнего прорисованного экрана"""    
             pygame.display.flip()
 
