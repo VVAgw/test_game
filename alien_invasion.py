@@ -3,6 +3,7 @@ import pygame
 from settings import Settings
 from ship import Ship
 
+
 class AlienInvasion:
     """Клас для управления ресурсами и поведением игры"""
 
@@ -22,19 +23,25 @@ class AlienInvasion:
         while True:
             
             """Отслеживание событий клавиатуры и мыши"""
-            for event in pygame.event.get():
+            self._check_events()
+            """Отрисовка экрана"""
+            self._update_screen()
 
-                if event.type == pygame.QUIT:
-                    sys.exit()
-            
-            """Задаёт цвет фона окна"""
-            self.screen.fill(self.settings.bg_color)
-            """Прорисовка корабля"""
-            self.ship.blitme()
-            """Отслеживание последнего прорисованного экрана"""    
-            pygame.display.flip()
+    def _check_events(self):
+        """Отслеживание событий клавиатуры и мыши"""
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                sys.exit()
 
+    def _update_screen(self):
+        """Задаёт цвет фона окна"""
+        self.screen.fill(self.settings.bg_color)
+        """Прорисовка корабля"""
+        self.ship.blitme()
+        """Отслеживание последнего прорисованного экрана"""    
+        pygame.display.flip()
 
+   
 if __name__ == "__main__":
     
     """Создание экземпляра игры и запуск"""
