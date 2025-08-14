@@ -1,6 +1,7 @@
 import sys
 import pygame
 from settings import Settings
+from ship import Ship
 
 class AlienInvasion:
     """Клас для управления ресурсами и поведением игры"""
@@ -12,6 +13,8 @@ class AlienInvasion:
         self.settings = Settings()
         self.screen = pygame.display.set_mode((self.settings.screen_w,self.settings.screen_h))
         pygame.display.set_caption("Alien Invasion")
+        #self.ship = Ship(self.screen)
+        self.ship = Ship(self)
 
     def run_game(self):
         
@@ -26,6 +29,8 @@ class AlienInvasion:
             
             """Задаёт цвет фона окна"""
             self.screen.fill(self.settings.bg_color)
+            """Прорисовка корабля"""
+            self.ship.blitme()
             """Отслеживание последнего прорисованного экрана"""    
             pygame.display.flip()
 
